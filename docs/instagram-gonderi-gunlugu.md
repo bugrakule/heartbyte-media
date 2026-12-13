@@ -12,3 +12,5 @@ Her haftalık çalıştırma buraya bir satır ekler. Son 4 haftanın konuların
 **Not (7 Aralık):** Zamanlanmış görev çalıştırmalarında `bugrakule/heartbyte-media` deposuna push yetkisi yok (proxy reddi). Yetki yoksa dosyaları zip olarak Buğra'ya gönder; GitHub'da Add file → Upload files ile `2026-12` klasörünü sürükleyerek yüklüyor. Kalıcı çözüm: claude.ai'de yeni sohbette depoyu ekletip zamanlanmış görevi orada yeniden oluşturmak.
 
 **Not (8 Aralık):** Buğra'nın kararı: hiçbir gönderide hashtag kullanılmayacak.
+
+**Not (13 Aralık):** Playbook ve günlük claude.ai projesinden bu depoya (`docs/`) taşındı; asıl kopya artık burası. Haftalık görev Claude Code oturumuna bağlı yeni zamanlanmış görevle çalışıyor ("HeartByte haftalık Instagram", pazartesi 09:30); eski "⚡HeartByte Media" görevi devre dışı. Bu oturumda push yetkisi var; 7 Aralık notundaki yetki sorunu bu kurulumda çözüldü.

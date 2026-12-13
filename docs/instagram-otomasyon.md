@@ -1,4 +1,4 @@
-Kaynak: claude.ai HeartByte projesi; 13 Aralık 2026'dan itibaren asıl kopya bu dosyadır, güncellemeler burada yapılır.
+Kaynak: claude.ai HeartByte projesi; 13 Aralık 2026'dan itibaren asıl kopya bu dosyadır (`bugrakule/heartbyte-media` › `docs/`), güncellemeler burada yapılır. Görev, Claude Code oturumu session_01CfaHEp3bNyqspLUbhG4ykv'ye bağlı "HeartByte haftalık Instagram" zamanlanmış görevidir (her pazartesi 09:30, Europe/Istanbul).
 
 # HeartByte · Haftalık Instagram içerik ajanı (playbook)
 
@@ -75,20 +75,20 @@ Her hafta 3 gönderi; sütunları döngüyle kullan, son 4 haftada işlenen konu
 
 ## 6. Teslim, onay ve paylaşım
 **Medya barındırma:** Instagram görselleri herkese açık adresten çeker. Depo: GitHub `bugrakule/heartbyte-media` (public, GitHub Pages açık, main / root, Claude GitHub uygulaması yüklü).
-- Oturuma ekle: `add_repo` (owner `bugrakule`, repo `heartbyte-media`, access `push`), sonra `git clone --depth 1` ile `/home/claude/heartbyte-media`'ya klonla. (7 Aralık: zamanlanmış görev çalıştırmasında push yetkisi yoktu; yetki yoksa dosyaları .tar.gz olarak Buğra'ya gönder, depoya o yüklesin.)
+- Oturuma ekle: `add_repo` (owner `bugrakule`, repo `heartbyte-media`, access `push`), sonra `git clone --depth 1` ile `/home/user/heartbyte-media`'ya klonla; klon zaten varsa `git pull --ff-only`. Bu oturumda push yetkisi var (13 Aralık'ta denendi). Push yine de reddedilirse dosyaları zip olarak Buğra'ya gönder, depoya o yüklesin.
 - Dosyaları `YYYY-MM/<kisa-ad>/` altına koy. Görseller **JPEG** (PIL `convert('RGB')`, quality 92, ≤8 MB, 1080×1350), video MP4 (H.264, `+faststart`). Düzeltilmiş bir sürüm için yeni klasör aç (`<kisa-ad>-v2`), eski dosyanın üzerine yazma (önbellek).
 - Commit + `git -c push.negotiate=true push origin main`. Herkese açık adres: `https://bugrakule.github.io/heartbyte-media/YYYY-MM/<kisa-ad>/01.jpg`. Pages yayını 1–2 dk sürer. Çalışma alanından github.io'ya erişim kapalı; paylaşımda Instagram adres hatası verirse 2 dk bekleyip bir kez yeniden dene.
 - Medyayı onaydan önce yüklemek sorun değil (zaten yayınlanacak içerik); paylaşım yalnızca onayla olur.
 
 **Gösterme ve onay:**
 - Her gönderi için bir önizleme `SendUserFile` ile gönder (`status: proactive`): kaydırmalıda slaytları küçük boyutta yan yana gösteren tek JPEG, Reels'te MP4'ün kendisi.
-- `SendUserMessage` ile: her gönderinin konusu, önerilen gün/saat, tam açıklama metni. Sonunda sor: "Hangilerini onaylıyorsun? 'OK' dersen önerilen saatte paylaşırım, 'şimdi' dersen hemen. Değişiklik istersen yaz."
+- Bu oturumdaki mesajında: her gönderinin konusu, önerilen gün/saat, tam açıklama metni. Sonunda sor: "Hangilerini onaylıyorsun? 'OK' dersen önerilen saatte paylaşırım, 'şimdi' dersen hemen. Değişiklik istersen yaz."
 - **Açık onay olmadan `execute_action` çağırma.** Sessizlik onay değildir. Değişiklik istenirse düzelt, tekrar göster, tekrar sor.
 
 **Paylaşım (yalnızca onaydan sonra):**
 - Windsor.ai for Social Media: connector `instagram`, account `17841480409906220` (@heartbytegame). Eylemler: `create_carousel_post` (image_urls, caption), `create_image_post`, `create_video_post` (Reels; share_to_feed true), `create_story`.
 - API zamanlama yapmaz ve paylaşılmış açıklamayı değiştiremez. Onaylanan saat ileride ise bu oturuma `send_later` ile o saate hatırlatma kur (mesajda: hangi gönderi, adresler, açıklama metni, "Buğra onayladı, şimdi paylaş"). Hatırlatma gelince paylaş.
 - Silme (`delete_media`) yalnızca Buğra o gönderinin silinmesini açıkça isterse; izin verilmezse Buğra'dan uygulamadan silmesini iste.
-- Paylaşınca `SendUserMessage` ile kısa bilgi ver (ne paylaşıldı, media id).
+- Paylaşınca bu oturumda kısa bilgi ver (ne paylaşıldı, media id).
 
-**Günlük:** projedeki `claude/instagram-gonderi-gunlugu.md` dosyasına hafta satırı ekle (Durum: "Onay bekliyor"); paylaşınca Durum'u "Paylaşıldı <tarih>" yap. Projects aracı yoksa özeti mesajda ver.
+**Günlük:** depodaki `docs/instagram-gonderi-gunlugu.md` dosyasına hafta satırı ekle (Durum: "Onay bekliyor"); paylaşınca Durum'u "Paylaşıldı <tarih>" yap. Her güncellemeyi commit edip push et.
