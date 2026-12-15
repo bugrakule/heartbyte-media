@@ -25,12 +25,13 @@ Bu belge, her pazartesi sabahı çalışan zamanlanmış görevin talimatıdır.
 ## 2. Oyun bilgileri (doğruluk kaynağı)
 Yalnızca bunları kullan; emin olmadığın bir kural yazma.
 - 6 tür, tek yumurta. Türler ve çıkma şansı (nadirlik):
-  - **Pixie** — %30, Sıradan. Dijital ve dengeli; kusursuz gün serisi daha hızlı çarpan verir. Formlar: Bıcık → Pıtır/Mırın → Çıtır/Somurt → Yıldızcık/Pamuk/Huysuz.
-  - **Pyro** — %22, Seçkin. Ateş; çok acıkır, banyoyu sevmez, oyunlardan %50 fazla puan alır, aç kalırsa çabuk zayıflar. Formlar: Çıra, Alev, Duman, Meşale, Kül, Ejder…
-  - **Aquo** — %22, Seçkin. Su; neredeyse hiç gerginleşmez, banyoya bayılır, artığa çok hassas. Formlar: Damla, Dalgacık, Pınar, Gelgit…
-  - **Mosso** — %15, Nadir. Toprak; her şey yavaş düşer, gündüz ışıkta keyiflidir, 72. günde yaşlanır (daha uzun yaşar), puanı biraz düşük. Formlar: Filiz, Fidan, Ağaççık, Çınar…
-  - **Aero** — %10, Destansı. Hava; 23:30'da yatar 09:00'da kalkar, oyunlarda süzülür ama çabuk sıkılır. Formlar: Esinti, Pamukbulut, Rüzgâr, Gökkuşağı…
-  - **Xeno** — %1, Efsanevi. Uzaylı; meraklı, gökten gelen sinyali yakalarsan büyük ödül; puanı ×1.3. Formlar: Blip, Antenli, Gezgin, Elçi…
+  - **Pixie** — %30, Sıradan. Dijital ve dengeli; kusursuz gün serisi daha hızlı çarpan verir. Formlar: Piksel → İmleç/Lag → Vektör/Ping → Pixie/Mozaik/Çatlak.
+  - **Pyro** — %22, Seçkin. Ateş; çok acıkır, banyoyu sevmez, oyunlardan %50 fazla puan alır, aç kalırsa çabuk zayıflar. Formlar: Kıvılcım → Alev/Duman → Ejder/Kül → Pyro/Ocak/Yanık.
+  - **Aquo** — %22, Seçkin. Su; neredeyse hiç gerginleşmez, banyoya bayılır, artığa çok hassas. Formlar: Damla → Kaynak/Buhar → Dalga/Kırağı → Aquo/Göl/Buzul.
+  - **Mosso** — %15, Nadir. Toprak; her şey yavaş düşer, gündüz ışıkta keyiflidir, 72. günde yaşlanır (daha uzun yaşar), puanı biraz düşük. Formlar: Filiz → Dal/Kuru Dal → Kök/Diken → Mosso/Çiçek/Kaktüs.
+  - **Aero** — %10, Destansı. Hava; 23:30'da yatar 09:00'da kalkar, oyunlarda süzülür ama çabuk sıkılır. Formlar: Bağ → Bulut/Yükleniyor → Sinyal/Fırtına → Aero/Rüzgâr/Kasırga.
+  - **Xeno** — %1, Efsanevi. Uzaylı; meraklı, gökten gelen sinyali yakalarsan büyük ödül; puanı ×1.3. Formlar: Bip → Alıcı/Parazit → Uydu/Arıza → Xeno/Radar/Virüs.
+  - Form adları 13 Aralık 2026'da değişti (oyun 1.0.8). **Doğruluk kaynağı oyun deposudur:** `bugrakule/heartbyte-app` › `src/i18n/strings.js` (`f_<kimlik>` Türkçe adlar, `spd_`/`tr_` tür açıklamaları) ve `src/data/catalog.js` (SPECIES). Her çalıştırmada bunlara bakıp bu listeyi doğrula; fark varsa depodakini kullan ve burayı güncelle. Son formlardan biri türle aynı adı taşır (ör. Pyro türünün son formu "Pyro"); metinde karıştırma.
 - Her türün 8 formu var (6 tür, 48 form). Evreler: Bebek → Çocuk → Genç → Yetişkin → Yaşlı. Bakım iyiyse daha iyi forma dönüşür.
 - **Bayt'ın kendi oyun saati var** (telefonun saati değil): yumurta çatladığında saat 08:00'dir. Uygulama açıkken 1 gerçek dakika = 1 oyun saati; kapalıyken oyun saati gerçek hızda akar. Bu saate göre (çoğu tür) 21:30 uyur, 07:00 uyanır; kahvaltı, öğle, akşam yemeği vakitleri var. **"Gerçek saatle yaşar" ya da "telefonunun saatine göre" deme.** "X saatte bir bakım yeter" gibi süre iddiası yazma.
 - Göstergeler: Sağlık, Enerji, Uyku, Açlık, Neşe, Eğitim. Butonlar: Besle, Temizle, Banyo, İlaç, Eğitim, Oyna, Sohbet, Foto, Dolap, Işık.
@@ -61,10 +62,11 @@ Her hafta 3 gönderi; sütunları döngüyle kullan, son 4 haftada işlenen konu
 Çalışma klasörü: `/tmp/ig/<YYYY-MM-DD>/`.
 
 **5.1 Oyun çizimlerini al (her çalıştırmada yeniden):**
-1. Prototip artifact'ını oku: `read_artifact` ile slug `e959d66f-3595-4b4e-afb6-fc5d9969b357`. HTML'i `/tmp/ig/proto/index.html` olarak kaydet. (Belge büyükse parça parça oku ve birleştir; içeriği değiştirme.)
+0. **Çizimler oyun deposundan alınır** (13 Aralık 2026'dan beri): `add_repo` (`bugrakule/heartbyte-app`, access `read`) + `git clone --depth 1` → `/home/user/heartbyte-app`. `src/sprites/sprites.js` içindeki `SPR` nesnesinden formun satırlarını oku: `#` = koyu (#1f2a1c), `r` = kırmızı (#a3202f), diğer karakterler şeffaf; satırları 16×16 tuvale alttan hizalı yerleştir (`src/ui/profile.js` › `paintPet` ile aynı kural). Prototip artifact'ı eski kalabilir; yalnızca vitrin ekran görüntüsü (adım 4) için kullan ve isim/çizim farkı varsa oyun deposunu esas al.
+1. Prototip artifact'ı (yalnız adım 4 için): `read_artifact` ile slug `e959d66f-3595-4b4e-afb6-fc5d9969b357`. HTML'i `/tmp/ig/proto/index.html` olarak kaydet. (Belge büyükse parça parça oku ve birleştir; içeriği değiştirme.)
 2. Playwright + `/usr/bin/google-chrome` ile `file:///tmp/ig/proto/index.html#debug` aç. `#debug` ile `window.__hb` açılır; içinde `paintPet(canvas, formAdı, true)` var.
-3. Her form için: `const cv=document.createElement('canvas'); __hb.paintPet(cv,'yildiz',true); cv.toDataURL()` → PNG kaydet (16×16 civarı, şeffaf zemin, LCD koyu pikselleri). Büyütürken `image-rendering:pixelated` / PIL `NEAREST` kullan.
-   Form kimlikleri: bit: bicik,pitir,citir,yildiz,pamuk,huysuz · pyro: cira,alev,mesale,ejder · aquo: damla,dalgacik,pinar,gelgit · mosso: filiz,fidan,agaccik,cinar · aero: esinti,pamukbulut,ruzgar,gokkusagi · xeno: blip,antenli,gezgin,elci (diğerleri için `__hb` ve oyun koduna bak).
+3. (Eski yöntem, yalnız oyun deposuna erişilemezse) Her form için: `const cv=document.createElement('canvas'); __hb.paintPet(cv,'yildiz',true); cv.toDataURL()` → PNG kaydet. Büyütürken `image-rendering:pixelated` / PIL `NEAREST` kullan.
+   Form kimlikleri (kod adları; ekranda görünen adlar Bölüm 2'de, kimlik ≠ ad: ör. `mesale` = Ejder, `ejder` = Pyro, `bicik` = Piksel): bit: bicik,pitir,citir,yildiz,pamuk,huysuz · pyro: cira,alev,mesale,ejder · aquo: damla,dalgacik,pinar,gelgit · mosso: filiz,fidan,agaccik,cinar · aero: esinti,pamukbulut,ruzgar,gokkusagi · xeno: blip,antenli,gezgin,elci (diğerleri için `__hb` ve oyun koduna bak).
 4. Ekran görüntüsü gereken içerikte aynı sayfada vitrin kur: localStorage `hb.meta` içine account ve `tutorial:true` yaz, `__hb.newPet('Mochi')` ile yetişkin Bayt oluşturup `hb.pet`'e kaydet, yeniden yükle; `.toast{display:none}` enjekte et. (Bkz. 5 Aralık mağaza görselleri yöntemi.)
 
 **5.2 Kaydırmalı / tek görsel:** HTML + CSS ile 1080×1350 sayfa üret (Bölüm 4), Playwright `screenshot` ile PNG al, sonra JPEG'e çevir (Bölüm 6). Fontu `@font-face` ile dosya yolundan yükle, `document.fonts.ready` bekle.
