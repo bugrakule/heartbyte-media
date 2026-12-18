@@ -45,7 +45,7 @@ Yalnızca bunları kullan; emin olmadığın bir kural yazma.
 
 ## 3. İçerik sütunları ve haftalık ritim
 Her hafta 3 gönderi; sütunları döngüyle kullan, son 4 haftada işlenen konuyu tekrarlama (Gönderi günlüğüne bak).
-1. **Salı — Reels (9:16, 8–15 sn):** piksel animasyon. Fikirler: form değişimi, gece ışık kapanınca uyuma, mini oyun anı, Xeno'nun sinyali, "yolculuğa çıkış" (duygusal ama yumuşak), "Bayt acıktı" sesi yok—metinle.
+1. **Salı — Reels (9:16, 8–15 sn):** piksel animasyon. Fikirler: form değişimi, gece ışık kapanınca uyuma, mini oyun anı, Xeno'nun sinyali, "yolculuğa çıkış" (duygusal ama yumuşak), "Bayt acıktı" sesi yok—metinle. **İstisna: "Rehber" serisi** (Buğra'nın isteği, Aralık 2026) 25–35 sn sürer. Gerçek oyun kaydı, tam ekran telefon, kırmızı düğmeye yakınlaşma, oyunun kendi müziği. Tema adı yazılmaz.
 2. **Perşembe — Kaydırmalı (4:5, 5–8 slayt):** "Haftanın türü" (tek tür derinlemesine: huyu, formları, ipucu), "Nasıl oynanır" (bir mekanik: ışık-uyku, öğün vakitleri, eğitim), "Bilmediğin 5 şey".
 3. **Cumartesi — Etkileşim (4:5 tek görsel ya da 2–3 slayt):** "Hangisini seçerdin?", "Bayt'ına ne ad verirdin?", 90'lar nostalji sorusu, perde arkası/geliştirme günlüğü (Forkas'ın küçük ekibi, piksel çizim süreci).
 - Paylaşım saati önerisi: 19:00–21:00.
